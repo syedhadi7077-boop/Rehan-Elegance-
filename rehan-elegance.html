@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rehan Elegance — Where Elegance Meets Style | Pakistani Ladies Fashion & Tailoring</title>
+<meta name="description" content="Rehan Elegance — premium Pakistani ladies fashion & custom tailoring in Hyderabad. Bridal, Mehndi, Barat, Walima, Fancy Maxi, Party Wear, Lawn, 2 & 3 Piece suits. Order on WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   REHAN ELEGANCE — DESIGN TOKENS
+   ============================================================ */
+:root{
+  --black:#0a0a0a;
+  --charcoal:#151412;
+  --charcoal-2:#1d1b18;
+  --ivory:#faf6ef;
+  --white:#ffffff;
+  --gold:#d4af37;
+  --gold-light:#ecd48a;
+  --gold-deep:#9c7a1e;
+  --text-on-dark:rgba(255,255,255,.72);
+  --text-on-dark-strong:#f3efe6;
+  --text-on-light:rgba(10,10,10,.68);
+  --text-on-light-strong:#141210;
+  --line-on-dark:rgba(212,175,55,.25);
+  --line-on-light:rgba(10,10,10,.1);
+  --font-display:'Playfair Display', serif;
+  --font-body:'Jost', sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --container:1240px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--font-body);
+  background:var(--ivory);
+  color:var(--text-on-light);
+  overflow-x:hidden;
+  font-weight:400;
+  line-height:1.6;
+}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+button{font-family:inherit;cursor:pointer;border:none;background:none;}
+ul{list-style:none;}
+.container{max-width:var(--container);margin:0 auto;padding:0 32px;}
+::selection{background:var(--gold);color:var(--black);}
+
+/* focus visibility for accessibility */
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible{
+  outline:2px solid var(--gold);
+  outline-offset:3px;
+}
+
+@media (prefers-reduced-motion: reduce){
+  *, *::before, *::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;
+    scroll-behavior:auto !important;
+  }
+}
+
+/* ============================================================
+   PRELOADER
+   ============================================================ */
+#preloader{
+  position:fixed;inset:0;z-index:9999;
+  background:var(--black);
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;
+  transition:opacity .8s var(--ease), visibility .8s var(--ease);
+}
+#preloader.hide{opacity:0;visibility:hidden;pointer-events:none;}
+.preloader-mark{
+  font-family:var(--font-display);
+  font-size:clamp(28px,4vw,40px);
+  letter-spacing:6px;
+  color:var(--gold);
+  position:relative;
+  opacity:0;
+  animation:preloaderFade 1.4s var(--ease) forwards;
+}
+@keyframes preloaderFade{
+  0%{opacity:0;letter-spacing:14px;}
+  100%{opacity:1;letter-spacing:6px;}
+}
+.preloader-line{
+  width:120px;height:1px;background:rgba(212,175,55,.25);position:relative;overflow:hidden;
+}
+.preloader-line::after{
+  content:'';position:absolute;left:-40%;top:0;bottom:0;width:40%;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  animation:preloaderSweep 1.1s ease-in-out infinite;
+}
+@keyframes preloaderSweep{
+  0%{left:-40%;} 100%{left:100%;}
+}
+
+/* ============================================================
+   SCROLL PROGRESS BAR
+   ============================================================ */
+#scroll-progress{
+  position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold-deep),var(--gold),var(--gold-light));
+  width:0%;z-index:2001;transition:width .1s linear;
+}
+
+/* ============================================================
+   SIGNATURE ORNAMENT (jaali-inspired divider)
+   ============================================================ */
+.ornament{
+  display:flex;align-items:center;justify-content:center;gap:14px;
+  margin:0 auto 22px;
+}
+.ornament svg{width:120px;height:18px;}
+.ornament .dash{width:36px;height:1px;background:var(--gold);opacity:.55;}
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+header#site-header{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  padding:22px 0;
+  transition:all .45s var(--ease);
+  background:transparent;
+}
+header#site-header.scrolled{
+  padding:12px 0;
+  background:rgba(10,10,10,.86);
+  backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);
+  box-shadow:0 8px 30px rgba(0,0,0,.25);
+  border-bottom:1px solid var(--line-on-dark);
+}
+.nav-inner{
+  display:flex;align-items:center;justify-content:space-between;gap:24px;
+}
+.brand{
+  font-family:var(--font-display);
+  font-size:24px;font-weight:600;letter-spacing:1.5px;
+  color:var(--white);
+  display:flex;flex-direction:column;line-height:1.1;
+}
+.brand .tagline-mini{
+  font-family:var(--font-body);
+  font-size:9.5px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);
+  margin-top:3px;font-weight:500;
+}
+nav#main-nav{
+  display:flex;align-items:center;gap:2px;
+}
+nav#main-nav a{
+  color:var(--text-on-dark);
+  font-size:13px;letter-spacing:.6px;text-transform:uppercase;
+  padding:10px 14px;position:relative;font-weight:500;
+  transition:color .3s;
+}
+nav#main-nav a::after{
+  content:'';position:absolute;left:14px;right:14px;bottom:5px;height:1px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease);
+}
+nav#main-nav a:hover, nav#main-nav a.active{color:var(--gold-light);}
+nav#main-nav a:hover::after, nav#main-nav a.active::after{transform:scaleX(1);}
+
+.nav-actions{display:flex;align-items:center;gap:10px;}
+.icon-btn{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  border:1px solid var(--line-on-dark);color:var(--gold-light);
+  transition:all .3s var(--ease);
+}
+.icon-btn:hover{background:var(--gold);color:var(--black);border-color:var(--gold);transform:translateY(-2px);}
+.icon-btn svg{width:16px;height:16px;}
+
+.hamburger{
+  display:none;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line-on-dark);
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;
+}
+.hamburger span{width:16px;height:1.5px;background:var(--gold-light);transition:all .3s var(--ease);}
+.hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);}
+
+#mobile-menu{
+  position:fixed;top:0;right:-100%;width:min(320px,84vw);height:100vh;z-index:1500;
+  background:var(--black);border-left:1px solid var(--line-on-dark);
+  padding:100px 30px 30px;transition:right .5s var(--ease);
+  overflow-y:auto;
+}
+#mobile-menu.open{right:0;}
+#mobile-menu a{
+  display:block;padding:13px 0;color:var(--text-on-dark);font-size:14px;letter-spacing:1px;text-transform:uppercase;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+#mobile-menu a:hover{color:var(--gold);}
+#menu-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1400;opacity:0;visibility:hidden;transition:all .4s;backdrop-filter:blur(2px);
+}
+#menu-overlay.open{opacity:1;visibility:visible;}
+
+@media (max-width:980px){
+  nav#main-nav{display:none;}
+  .hamburger{display:flex;}
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:
+    radial-gradient(circle at 18% 20%, rgba(212,175,55,.14), transparent 45%),
+    radial-gradient(circle at 82% 78%, rgba(212,175,55,.10), transparent 50%),
+    linear-gradient(160deg,#0a0a0a 0%, #171410 60%, #0a0a0a 100%);
+  overflow:hidden;
+  isolation:isolate;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;z-index:0;opacity:.35;
+  background-image:
+    repeating-linear-gradient(45deg, rgba(212,175,55,.05) 0 2px, transparent 2px 34px),
+    repeating-linear-gradient(-45deg, rgba(212,175,55,.05) 0 2px, transparent 2px 34px);
+}
+.hero-frame{
+  position:absolute;inset:26px;border:1px solid rgba(212,175,55,.28);pointer-events:none;z-index:1;
+}
+.hero-frame::before,.hero-frame::after{
+  content:'';position:absolute;width:26px;height:26px;border:1px solid var(--gold);
+}
+.hero-frame::before{top:-1px;left:-1px;border-right:none;border-bottom:none;}
+.hero-frame::after{bottom:-1px;right:-1px;border-left:none;border-top:none;}
+.hero-content{
+  position:relative;z-index:2;text-align:center;max-width:900px;padding:0 24px;
+}
+.hero-eyebrow{
+  font-size:12.5px;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:22px;
+  opacity:0;animation:heroFade .9s var(--ease) .2s forwards;
+  display:flex;align-items:center;justify-content:center;gap:14px;
+}
+.hero-eyebrow .dash{width:30px;height:1px;background:var(--gold);}
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(42px,7.5vw,92px);
+  color:var(--white);
+  line-height:1.05;
+  font-weight:600;
+  margin-bottom:22px;
+  opacity:0;animation:heroFade 1s var(--ease) .4s forwards;
+}
+.hero h1 em{
+  font-style:italic;color:var(--gold);
+  background:linear-gradient(100deg, var(--gold-deep), var(--gold-light), var(--gold-deep));
+  background-size:220% auto;
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:shimmer 5s linear infinite;
+}
+@keyframes shimmer{to{background-position:-220% center;}}
+.hero p.sub{
+  font-size:clamp(15px,2vw,19px);color:var(--text-on-dark);max-width:560px;margin:0 auto 42px;
+  font-weight:300;letter-spacing:.3px;
+  opacity:0;animation:heroFade 1s var(--ease) .6s forwards;
+}
+.hero-ctas{
+  display:flex;gap:18px;justify-content:center;flex-wrap:wrap;
+  opacity:0;animation:heroFade 1s var(--ease) .8s forwards;
+}
+@keyframes heroFade{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:16px 34px;
+  font-size:13px;letter-spacing:2px;text-transform:uppercase;font-weight:500;
+  border-radius:2px;position:relative;overflow:hidden;transition:all .4s var(--ease);
+}
+.btn-gold{
+  background:var(--gold);color:var(--black);
+}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-3px);box-shadow:0 14px 30px rgba(212,175,55,.3);}
+.btn-outline{
+  border:1px solid var(--gold);color:var(--gold-light);
+}
+.btn-outline:hover{background:var(--gold);color:var(--black);transform:translateY(-3px);}
+.btn svg{width:16px;height:16px;}
+
+.scroll-cue{
+  position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--gold-light);opacity:.8;
+}
+.scroll-cue .mouse{width:22px;height:34px;border:1px solid var(--gold);border-radius:12px;position:relative;}
+.scroll-cue .mouse::after{
+  content:'';position:absolute;top:6px;left:50%;transform:translateX(-50%);width:3px;height:7px;background:var(--gold);border-radius:2px;
+  animation:scrollDot 1.6s ease-in-out infinite;
+}
+@keyframes scrollDot{0%{opacity:1;top:6px;}70%{opacity:0;top:18px;}100%{opacity:0;top:6px;}}
+.scroll-cue span{font-size:9.5px;letter-spacing:3px;text-transform:uppercase;}
+
+/* ============================================================
+   MARQUEE STRIP
+   ============================================================ */
+.marquee-strip{
+  background:var(--gold);overflow:hidden;padding:14px 0;position:relative;
+}
+.marquee-track{display:flex;width:max-content;animation:marquee 32s linear infinite;}
+.marquee-track span{
+  font-family:var(--font-display);font-style:italic;font-size:17px;color:var(--black);
+  padding:0 30px;white-space:nowrap;display:flex;align-items:center;gap:30px;font-weight:600;
+}
+.marquee-track span::after{content:'✦';font-style:normal;font-size:11px;opacity:.6;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+/* ============================================================
+   SECTION SCAFFOLDING
+   ============================================================ */
+section{position:relative;padding:120px 0;}
+.section-dark{background:var(--black);color:var(--text-on-dark);}
+.section-tag{
+  text-align:center;font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--gold-deep);
+  margin-bottom:14px;font-weight:600;
+}
+.section-dark .section-tag{color:var(--gold);}
+.section-title{
+  text-align:center;font-family:var(--font-display);font-size:clamp(30px,4.5vw,50px);
+  font-weight:600;margin-bottom:8px;color:var(--text-on-light-strong);
+}
+.section-dark .section-title{color:var(--text-on-dark-strong);}
+.section-title em{font-style:italic;color:var(--gold);}
+.section-sub{
+  text-align:center;max-width:600px;margin:0 auto 56px;font-weight:300;font-size:15.5px;
+  color:var(--text-on-light);
+}
+.section-dark .section-sub{color:var(--text-on-dark);}
+
+.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--ease), transform .9s var(--ease);}
+.reveal.left{transform:translateX(-46px);}
+.reveal.right{transform:translateX(46px);}
+.reveal.in{opacity:1;transform:translate(0,0);}
+
+/* ============================================================
+   ABOUT
+   ============================================================ */
+.about-grid{
+  display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center;
+}
+.about-visual{position:relative;aspect-ratio:4/5;border-radius:4px;overflow:hidden;}
+.swatch{
+  width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px;position:relative;
+}
+.swatch-dark{background:linear-gradient(150deg,#171410,#0a0a0a 60%,#1d1710);}
+.swatch-icon{width:64px;height:64px;color:var(--gold);opacity:.85;}
+.swatch-label{font-family:var(--font-display);font-style:italic;color:var(--gold-light);font-size:19px;letter-spacing:.5px;}
+.about-visual .frame-corner{position:absolute;inset:16px;border:1px solid rgba(212,175,55,.4);pointer-events:none;}
+.about-visual .badge-exp{
+  position:absolute;bottom:-1px;right:-1px;background:var(--gold);color:var(--black);
+  padding:22px 26px;text-align:center;border-radius:4px 0 0 0;
+}
+.badge-exp .num{font-family:var(--font-display);font-size:34px;font-weight:700;line-height:1;}
+.badge-exp .lbl{font-size:10px;letter-spacing:2px;text-transform:uppercase;margin-top:4px;}
+
+.about-text .section-tag{text-align:left;}
+.about-text h2{
+  font-family:var(--font-display);font-size:clamp(28px,3.6vw,42px);margin-bottom:20px;font-weight:600;
+  color:var(--text-on-light-strong);
+}
+.about-text h2 em{font-style:italic;color:var(--gold-deep);}
+.about-text p{margin-bottom:18px;font-weight:300;font-size:15.5px;}
+.about-points{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px;}
+.about-point{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:500;}
+.about-point .dot{width:8px;height:8px;border-radius:50%;background:var(--gold);flex:none;}
+
+@media(max-width:860px){
+  .about-grid{grid-template-columns:1fr;gap:40px;}
+  .about-points{grid-template-columns:1fr;}
+}
+
+/* ============================================================
+   STATS COUNTER
+   ============================================================ */
+.stats-strip{
+  background:linear-gradient(160deg,#0a0a0a,#181410);
+  padding:64px 0;
+}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:center;}
+.stat-item .num{
+  font-family:var(--font-display);font-size:clamp(34px,5vw,54px);color:var(--gold);font-weight:700;line-height:1;
+}
+.stat-item .lbl{margin-top:10px;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--text-on-dark);}
+@media(max-width:760px){.stats-grid{grid-template-columns:1fr 1fr;row-gap:40px;}}
+
+/* ============================================================
+   COLLECTIONS / PRODUCTS
+   ============================================================ */
+.filter-bar{
+  display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:50px;
+}
+.filter-btn{
+  padding:11px 22px;border:1px solid var(--line-on-light);border-radius:30px;
+  font-size:12.5px;letter-spacing:1px;text-transform:uppercase;font-weight:500;
+  color:var(--text-on-light-strong);transition:all .3s var(--ease);
+}
+.filter-btn:hover{border-color:var(--gold);color:var(--gold-deep);}
+.filter-btn.active{background:var(--black);border-color:var(--black);color:var(--gold-light);}
+
+.product-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:30px;
+}
+.product-card{
+  background:var(--white);border-radius:6px;overflow:hidden;
+  box-shadow:0 10px 30px rgba(20,15,5,.06);
+  transition:transform .5s var(--ease), box-shadow .5s var(--ease);
+  display:flex;flex-direction:column;
+}
+.product-card:hover{transform:translateY(-8px);box-shadow:0 24px 46px rgba(20,15,5,.14);}
+.product-media{
+  position:relative;aspect-ratio:3/4;overflow:hidden;
+  background:linear-gradient(150deg,#1d1b18,#0a0a0a 70%);
+  display:flex;align-items:center;justify-content:center;
+}
+.product-media svg{width:46%;height:46%;color:var(--gold);opacity:.55;transition:transform .7s var(--ease);}
+.product-card:hover .product-media svg{transform:scale(1.12) rotate(-2deg);}
+.product-media::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(0deg, rgba(0,0,0,.35), transparent 45%);
+}
+.product-tag-badge{
+  position:absolute;top:12px;left:12px;background:var(--gold);color:var(--black);
+  font-size:10px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 11px;border-radius:20px;font-weight:600;z-index:2;
+}
+.product-body{padding:20px 22px 24px;flex:1;display:flex;flex-direction:column;}
+.product-cat{font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--gold-deep);font-weight:600;margin-bottom:6px;}
+.product-name{font-family:var(--font-display);font-size:19px;font-weight:600;margin-bottom:8px;color:var(--text-on-light-strong);}
+.product-desc{font-size:13.5px;color:var(--text-on-light);font-weight:300;margin-bottom:16px;flex:1;}
+.product-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.product-price{font-family:var(--font-display);font-size:18px;font-weight:700;color:var(--text-on-light-strong);}
+.product-price .rs{font-size:12px;color:var(--gold-deep);font-weight:500;margin-right:2px;}
+.wa-mini{
+  display:flex;align-items:center;gap:7px;background:var(--black);color:var(--gold-light);
+  padding:9px 15px;border-radius:30px;font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;font-weight:500;
+  transition:all .3s var(--ease);
+}
+.wa-mini:hover{background:var(--gold);color:var(--black);}
+.wa-mini svg{width:14px;height:14px;}
+
+.collections-more{text-align:center;margin-top:54px;}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+.gallery-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px;
+}
+.gallery-grid .g-item:nth-child(4n+1){grid-row:span 2;}
+.gallery-grid .g-item:nth-child(6n+3){grid-column:span 2;}
+.g-item{
+  position:relative;border-radius:6px;overflow:hidden;
+  background:linear-gradient(160deg,#171410,#0a0a0a);
+  display:flex;align-items:center;justify-content:center;
+}
+.g-item svg{width:34%;height:34%;color:var(--gold);opacity:.5;transition:transform .6s var(--ease), opacity .6s;}
+.g-item::after{content:'';position:absolute;inset:0;background:rgba(212,175,55,0);transition:background .4s;}
+.g-item:hover::after{background:rgba(212,175,55,.12);}
+.g-item:hover svg{transform:scale(1.15);opacity:.85;}
+@media(max-width:860px){
+  .gallery-grid{grid-template-columns:repeat(2,1fr);}
+  .gallery-grid .g-item:nth-child(6n+3){grid-column:span 1;}
+}
+
+/* ============================================================
+   REVIEWS
+   ============================================================ */
+.reviews-track-wrap{overflow:hidden;}
+.reviews-track{
+  display:grid;grid-auto-flow:column;grid-auto-columns:min(360px,84vw);gap:26px;overflow-x:auto;
+  scroll-snap-type:x mandatory;padding:6px 6px 30px;
+}
+.reviews-track::-webkit-scrollbar{height:5px;}
+.reviews-track::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px;}
+.review-card{
+  scroll-snap-align:start;background:var(--white);border-radius:8px;padding:32px 28px;
+  box-shadow:0 10px 26px rgba(20,15,5,.06);border-top:3px solid var(--gold);
+}
+.review-stars{color:var(--gold);font-size:15px;letter-spacing:3px;margin-bottom:14px;}
+.review-text{font-size:14.5px;font-weight:300;color:var(--text-on-light);margin-bottom:20px;font-style:italic;}
+.review-person{display:flex;align-items:center;gap:12px;}
+.review-avatar{
+  width:42px;height:42px;border-radius:50%;background:linear-gradient(140deg,var(--gold-light),var(--gold-deep));
+  display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:700;color:var(--black);
+}
+.review-name{font-weight:600;font-size:14px;color:var(--text-on-light-strong);}
+.review-loc{font-size:12px;color:var(--gold-deep);}
+.review-dots{display:flex;justify-content:center;gap:8px;margin-top:6px;}
+.review-dots button{width:8px;height:8px;border-radius:50%;background:var(--line-on-light);transition:all .3s;}
+.review-dots button.active{background:var(--gold);width:22px;border-radius:5px;}
+
+/* ============================================================
+   NEWSLETTER
+   ============================================================ */
+.newsletter{
+  background:linear-gradient(150deg,#0a0a0a, #1d1710 65%, #0a0a0a);
+  text-align:center;
+}
+.newsletter-form{
+  display:flex;max-width:480px;margin:34px auto 0;gap:0;border:1px solid rgba(212,175,55,.4);border-radius:40px;overflow:hidden;padding:5px;
+}
+.newsletter-form input{
+  flex:1;background:transparent;border:none;padding:13px 20px;color:var(--white);font-size:14px;font-family:inherit;
+}
+.newsletter-form input::placeholder{color:rgba(255,255,255,.4);}
+.newsletter-form button{
+  background:var(--gold);color:var(--black);padding:13px 26px;border-radius:40px;font-size:12.5px;
+  letter-spacing:1.5px;text-transform:uppercase;font-weight:600;transition:all .3s;white-space:nowrap;
+}
+.newsletter-form button:hover{background:var(--gold-light);}
+.newsletter-msg{margin-top:16px;font-size:13px;color:var(--gold-light);min-height:18px;}
+
+/* ============================================================
+   FAQ
+   ============================================================ */
+.faq-list{max-width:780px;margin:0 auto;}
+.faq-item{border-bottom:1px solid var(--line-on-light);}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;padding:22px 4px;
+  font-family:var(--font-display);font-size:17px;font-weight:600;text-align:left;color:var(--text-on-light-strong);
+}
+.faq-q .plus{
+  width:26px;height:26px;border:1px solid var(--gold);border-radius:50%;flex:none;position:relative;transition:transform .4s var(--ease);
+}
+.faq-q .plus::before,.faq-q .plus::after{
+  content:'';position:absolute;background:var(--gold);top:50%;left:50%;transform:translate(-50%,-50%);
+}
+.faq-q .plus::before{width:10px;height:1.4px;}
+.faq-q .plus::after{width:1.4px;height:10px;transition:opacity .3s;}
+.faq-item.open .plus{transform:rotate(180deg);}
+.faq-item.open .plus::after{opacity:0;}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease);}
+.faq-a p{padding:0 4px 24px;font-size:14.5px;font-weight:300;color:var(--text-on-light);max-width:640px;}
+
+/* ============================================================
+   CONTACT
+   ============================================================ */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;}
+.contact-info-card{
+  background:var(--black);color:var(--text-on-dark);border-radius:10px;padding:44px;position:relative;overflow:hidden;
+}
+.contact-info-card::before{
+  content:'';position:absolute;top:-40px;right:-40px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(212,175,55,.18),transparent 70%);
+}
+.contact-row{display:flex;gap:16px;margin-bottom:26px;align-items:flex-start;}
+.contact-row .icon-circ{
+  width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;flex:none;color:var(--gold);
+}
+.contact-row .icon-circ svg{width:18px;height:18px;}
+.contact-row h4{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:6px;}
+.contact-row p{font-size:14.5px;font-weight:300;color:var(--text-on-dark-strong);}
+.contact-cta-row{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+.map-embed{
+  margin-top:28px;border-radius:8px;overflow:hidden;border:1px solid var(--line-on-dark);height:200px;
+}
+.map-embed iframe{width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05);}
+
+.contact-form-card{background:var(--white);border-radius:10px;padding:44px;box-shadow:0 14px 40px rgba(20,15,5,.08);}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.field{margin-bottom:20px;}
+.field label{display:block;font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold-deep);margin-bottom:8px;font-weight:600;}
+.field input,.field select,.field textarea{
+  width:100%;padding:13px 15px;border:1px solid var(--line-on-light);border-radius:5px;font-family:inherit;font-size:14px;
+  background:#fcfaf6;transition:border-color .3s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold);outline:none;}
+.field textarea{resize:vertical;min-height:100px;}
+.form-submit{width:100%;justify-content:center;}
+.form-msg{margin-top:14px;font-size:13px;color:var(--gold-deep);text-align:center;min-height:18px;font-weight:500;}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;}.form-row{grid-template-columns:1fr;}}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:#080807;color:var(--text-on-dark);padding:80px 0 0;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,.08);}
+.footer-brand .brand{margin-bottom:16px;}
+.footer-brand p{font-size:14px;font-weight:300;color:var(--text-on-dark);max-width:280px;margin-bottom:22px;}
+.social-row{display:flex;gap:10px;}
+footer h5{font-size:12px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);margin-bottom:22px;}
+footer ul li{margin-bottom:12px;}
+footer ul li a{font-size:14px;font-weight:300;color:var(--text-on-dark);transition:color .3s,padding-left .3s;}
+footer ul li a:hover{color:var(--gold-light);padding-left:4px;}
+.footer-hours div{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:10px;font-weight:300;}
+.footer-hours span:last-child{color:var(--gold-light);}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;padding:26px 0;font-size:12.5px;color:rgba(255,255,255,.4);flex-wrap:wrap;gap:10px;
+}
+.footer-bottom a{color:rgba(255,255,255,.5);}
+.footer-bottom a:hover{color:var(--gold);}
+.legal-links{display:flex;gap:20px;}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+
+/* ============================================================
+   FLOATING BUTTONS
+   ============================================================ */
+.float-btns{position:fixed;right:24px;bottom:24px;z-index:1200;display:flex;flex-direction:column;gap:14px;align-items:center;}
+.fab{
+  width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 26px rgba(0,0,0,.3);transition:transform .35s var(--ease);
+}
+.fab:hover{transform:scale(1.08);}
+.fab-wa{background:#25D366;color:#fff;position:relative;}
+.fab-wa svg{width:28px;height:28px;}
+.fab-wa::before{
+  content:'';position:absolute;inset:0;border-radius:50%;background:#25D366;opacity:.55;
+  animation:pulse 2.2s ease-out infinite;z-index:-1;
+}
+@keyframes pulse{0%{transform:scale(1);opacity:.55;}100%{transform:scale(1.9);opacity:0;}}
+.fab-top{
+  width:44px;height:44px;background:var(--black);color:var(--gold);border:1px solid var(--gold);
+  opacity:0;visibility:hidden;transform:translateY(10px);
+}
+.fab-top.show{opacity:1;visibility:visible;transform:translateY(0);}
+.fab-top svg{width:18px;height:18px;}
+
+/* utility */
+.text-center{text-align:center;}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="preloader-mark">REHAN ELEGANCE</div>
+  <div class="preloader-line"></div>
+</div>
+
+<div id="scroll-progress"></div>
+
+<!-- HEADER -->
+<header id="site-header">
+  <div class="container nav-inner">
+    <a href="#home" class="brand">REHAN ELEGANCE<span class="tagline-mini">Where Elegance Meets Style</span></a>
+    <nav id="main-nav">
+      <a href="#home" class="nav-link active">Home</a>
+      <a href="#collections" class="nav-link" data-filter="all">Collections</a>
+      <a href="#collections" class="nav-link" data-filter="Bridal">Bridal</a>
+      <a href="#collections" class="nav-link" data-filter="Mehndi">Mehndi</a>
+      <a href="#collections" class="nav-link" data-filter="Barat">Barat</a>
+      <a href="#collections" class="nav-link" data-filter="Walima">Walima</a>
+      <a href="#about" class="nav-link">About</a>
+      <a href="#contact" class="nav-link">Contact</a>
+    </nav>
+    <div class="nav-actions">
+      <a href="tel:+923133058105" class="icon-btn" aria-label="Call Rehan Elegance">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+      </a>
+      <a href="https://wa.me/923133058105?text=Assalam-o-Alaikum!%20I'm%20interested%20in%20Rehan%20Elegance%20collections." target="_blank" rel="noopener" class="icon-btn" aria-label="Chat on WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h0a7.95 7.95 0 0 0 7.94-7.94 7.87 7.87 0 0 0-2.4-5.64zm-5.55 12.2a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 1 1 5.6 3.09zm3.62-4.94c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.64-.62.77-.23.15-.43.05a5.4 5.4 0 0 1-1.6-.98 6 6 0 0 1-1.1-1.37c-.12-.2 0-.3.09-.4s.2-.23.3-.35a1.4 1.4 0 0 0 .2-.33.37.37 0 0 0 0-.35c-.05-.1-.44-1.06-.6-1.45s-.32-.33-.44-.33h-.38a.72.72 0 0 0-.53.25 2.2 2.2 0 0 0-.68 1.63 3.8 3.8 0 0 0 .8 2.02 8.7 8.7 0 0 0 3.34 2.95c.47.2.83.32 1.11.41a2.68 2.68 0 0 0 1.23.08 2 2 0 0 0 1.32-.93 1.6 1.6 0 0 0 .11-.93c-.05-.08-.18-.13-.38-.23z"/></svg>
+      </a>
+    </div>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div id="menu-overlay"></div>
+<div id="mobile-menu">
+  <a href="#home" class="nav-link">Home</a>
+  <a href="#collections" class="nav-link" data-filter="all">Collections</a>
+  <a href="#collections" class="nav-link" data-filter="Bridal">Bridal</a>
+  <a href="#collections" class="nav-link" data-filter="Mehndi">Mehndi</a>
+  <a href="#collections" class="nav-link" data-filter="Barat">Barat</a>
+  <a href="#collections" class="nav-link" data-filter="Walima">Walima</a>
+  <a href="#collections" class="nav-link" data-filter="Fancy Maxi">Fancy Maxi</a>
+  <a href="#collections" class="nav-link" data-filter="Party Wear">Party Wear</a>
+  <a href="#collections" class="nav-link" data-filter="2 Piece">2 Piece</a>
+  <a href="#collections" class="nav-link" data-filter="3 Piece">3 Piece</a>
+  <a href="#about" class="nav-link">About Us</a>
+  <a href="#contact" class="nav-link">Contact</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-frame"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><span class="dash"></span>Pakistani Ladies Fashion &amp; Custom Tailoring<span class="dash"></span></div>
+    <h1>Where <em>Elegance</em><br>Meets Style</h1>
+    <p class="sub">Bridal, Mehndi, Barat &amp; Walima couture — hand-finished in Hyderabad with premium fabric and precision stitching, for the woman who wears her heritage with grace.</p>
+    <div class="hero-ctas">
+      <a href="#collections" class="btn btn-gold">Shop Now
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+      </a>
+      <a href="https://wa.me/923133058105?text=Assalam-o-Alaikum!%20I'd%20like%20to%20place%20an%20order%20at%20Rehan%20Elegance." target="_blank" rel="noopener" class="btn btn-outline">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h0a7.95 7.95 0 0 0 7.94-7.94 7.87 7.87 0 0 0-2.4-5.64z"/></svg>
+        WhatsApp Order
+      </a>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="mouse"></div><span>Scroll</span></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marquee-track"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-visual reveal left">
+      <div class="swatch swatch-dark">
+        <svg class="swatch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2c-1.5 2-2 3.5-2 5 0 1 .5 2 2 2s2-1 2-2c0-1.5-.5-3-2-5z"/><path d="M8 9l-3 3 2 9h10l2-9-3-3"/><path d="M9 9c0 2 1.3 3 3 3s3-1 3-3"/></svg>
+        <div class="swatch-label">Est. Craftsmanship</div>
+      </div>
+      <div class="frame-corner"></div>
+      <div class="badge-exp"><div class="num" data-count="12">0</div><div class="lbl">Years of Legacy</div></div>
+    </div>
+    <div class="about-text reveal right">
+      <div class="section-tag">The House of Rehan Elegance</div>
+      <h2>Every stitch carries a story of <em>heritage &amp; grace</em></h2>
+      <p>Nestled in Jama Cloth Market, Latifabad, Rehan Elegance has built its name as a trusted Pakistani ladies fashion and tailoring house — one appointment, one bride, one perfectly fitted garment at a time.</p>
+      <p>We work exclusively in premium fabrics, hand-finished embroidery and precision cutting, so that Bridal, Barat, Walima and everyday wear alike feel tailored for you, and only you.</p>
+      <div class="about-points">
+        <div class="about-point"><span class="dot"></span>Premium Fabric Sourcing</div>
+        <div class="about-point"><span class="dot"></span>Custom Tailoring Fit</div>
+        <div class="about-point"><span class="dot"></span>Hand-Finished Detailing</div>
+        <div class="about-point"><span class="dot"></span>On-Time Delivery</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="container stats-grid">
+    <div class="stat-item reveal"><div class="num" data-count="12">0</div><div class="lbl">Years of Excellence</div></div>
+    <div class="stat-item reveal"><div class="num" data-count="8500">0</div><div class="lbl">Happy Clients</div></div>
+    <div class="stat-item reveal"><div class="num" data-count="600">0</div><div class="lbl">Signature Designs</div></div>
+    <div class="stat-item reveal"><div class="num" data-count="20">0</div><div class="lbl">Cities Served</div></div>
+  </div>
+</div>
+
+<!-- COLLECTIONS -->
+<section id="collections">
+  <div class="container">
+    <div class="section-tag">Our Collections</div>
+    <h2 class="section-title">Curated for every <em>occasion</em></h2>
+    <p class="section-sub">From bridal couture to everyday lawn — browse the full Rehan Elegance catalogue, and order your favourite piece directly on WhatsApp.</p>
+    <div class="ornament">
+      <div class="dash"></div>
+      <svg viewBox="0 0 120 18" fill="none" stroke="#d4af37" stroke-width="1"><path d="M2 9c10-10 20 10 30 0s20-10 30 0 20 10 30 0 20-10 26 0"/></svg>
+      <div class="dash"></div>
+    </div>
+
+    <div class="filter-bar" id="filter-bar"></div>
+    <div class="product-grid" id="product-grid"></div>
+    <div class="collections-more">
+      <a href="https://wa.me/923133058105?text=Assalam-o-Alaikum!%20I'd%20like%20to%20see%20more%20designs%20from%20Rehan%20Elegance." target="_blank" rel="noopener" class="btn btn-outline">
+        View Full Catalogue on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section-dark" id="gallery">
+  <div class="container">
+    <div class="section-tag">Fashion Gallery</div>
+    <h2 class="section-title">Moments in <em>couture</em></h2>
+    <p class="section-sub">A glimpse into our recent bridal shoots, mehndi styling and finished tailoring work.</p>
+    <div class="gallery-grid" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <div class="section-tag">Testimonials</div>
+    <h2 class="section-title">Loved by our <em>clients</em></h2>
+    <p class="section-sub">Real words from brides and families we've had the honour of dressing.</p>
+    <div class="reviews-track-wrap">
+      <div class="reviews-track" id="reviews-track"></div>
+    </div>
+    <div class="review-dots" id="review-dots"></div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter">
+  <div class="container">
+    <div class="section-tag">Stay In Style</div>
+    <h2 class="section-title" style="color:var(--text-on-dark-strong)">Join the <em>Rehan Elegance</em> circle</h2>
+    <p class="section-sub" style="color:var(--text-on-dark)">Be first to know about new arrivals, seasonal collections and exclusive offers.</p>
+    <form class="newsletter-form" id="newsletter-form">
+      <input type="email" placeholder="Enter your email address" required aria-label="Email address">
+      <button type="submit">Subscribe</button>
+    </form>
+    <div class="newsletter-msg" id="newsletter-msg"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="section-tag">Good To Know</div>
+    <h2 class="section-title">Frequently Asked <em>Questions</em></h2>
+    <div class="faq-list" id="faq-list"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-dark" id="contact">
+  <div class="container">
+    <div class="section-tag">Get In Touch</div>
+    <h2 class="section-title">Visit or <em>reach out</em></h2>
+    <p class="section-sub">We'd love to help you find, customise or order your next outfit.</p>
+    <div class="contact-grid">
+      <div class="contact-info-card reveal left">
+        <div class="contact-row">
+          <div class="icon-circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 12-9 12s-9-6-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div><h4>Address</h4><p>Jama Cloth Market, Latifabad Unit No. 8,<br>Hyderabad, Pakistan</p></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon-circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div><h4>Phone / WhatsApp</h4><p>+92 313 3058105</p></div>
+        </div>
+        <div class="contact-row">
+          <div class="icon-circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div>
+          <div><h4>Business Hours</h4><p>Mon – Sat: 11:00 AM – 9:00 PM<br>Friday: 3:00 PM – 9:00 PM</p></div>
+        </div>
+        <div class="contact-cta-row">
+          <a href="https://wa.me/923133058105" target="_blank" rel="noopener" class="btn btn-gold">WhatsApp Us</a>
+          <a href="tel:+923133058105" class="btn btn-outline">Call Now</a>
+        </div>
+        <div class="map-embed">
+          <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Jama+Cloth+Market+Latifabad+Hyderabad+Pakistan&output=embed" title="Rehan Elegance location map"></iframe>
+        </div>
+      </div>
+      <div class="contact-form-card reveal right">
+        <form id="contact-form">
+          <div class="form-row">
+            <div class="field"><label for="cf-name">Full Name</label><input id="cf-name" type="text" placeholder="Your name" required></div>
+            <div class="field"><label for="cf-phone">Phone</label><input id="cf-phone" type="tel" placeholder="03XX XXXXXXX" required></div>
+          </div>
+          <div class="field"><label for="cf-interest">Interested In</label>
+            <select id="cf-interest">
+              <option>Bridal Collection</option><option>Mehndi Collection</option><option>Barat Collection</option>
+              <option>Walima Collection</option><option>Fancy Maxi</option><option>Party Wear</option>
+              <option>Luxury Lawn</option><option>2 Piece</option><option>3 Piece</option><option>Custom Stitching</option>
+            </select>
+          </div>
+          <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" placeholder="Tell us what you're looking for..." required></textarea></div>
+          <button type="submit" class="btn btn-gold form-submit">Send Message</button>
+          <div class="form-msg" id="form-msg"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="brand">REHAN ELEGANCE<span class="tagline-mini">Where Elegance Meets Style</span></a>
+      <p>Premium Pakistani ladies fashion and custom tailoring, crafted in Hyderabad for brides and fashion-lovers across the country.</p>
+      <div class="social-row">
+        <a href="#" class="icon-btn" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 9H15V6.5h-1.8C11.2 6.5 10 7.7 10 9.7V11H8.5v2.5H10V21h2.7v-7.5h1.9l.4-2.5h-2.3v-1c0-.7.2-1 1-1z"/></svg></a>
+        <a href="#" class="icon-btn" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3.6"/><circle cx="17.2" cy="6.8" r="1"/></svg></a>
+        <a href="#" class="icon-btn" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 3h2.2c.3 1.7 1.4 3.1 3.3 3.5v2.3c-1.2 0-2.4-.4-3.4-1.1v6.4c0 3.2-2.6 5.4-5.5 5.4-1.5 0-2.9-.6-3.9-1.6a5.4 5.4 0 0 1-1.6-3.8c0-3 2.5-5.4 5.5-5.4.3 0 .6 0 .9.1v2.4a3 3 0 0 0-.9-.1 3 3 0 1 0 3 3V3z"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h5>Quick Links</h5>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#collections">Collections</a></li>
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Collections</h5>
+      <ul>
+        <li><a href="#collections" data-filter="Bridal">Bridal</a></li>
+        <li><a href="#collections" data-filter="Mehndi">Mehndi</a></li>
+        <li><a href="#collections" data-filter="Barat">Barat</a></li>
+        <li><a href="#collections" data-filter="Walima">Walima</a></li>
+        <li><a href="#collections" data-filter="Luxury Lawn">Luxury Lawn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>Business Hours</h5>
+      <div class="footer-hours">
+        <div><span>Mon – Thu</span><span>11am – 9pm</span></div>
+        <div><span>Friday</span><span>3pm – 9pm</span></div>
+        <div><span>Sat</span><span>11am – 9pm</span></div>
+        <div><span>Sunday</span><span>By Appointment</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; <span id="year"></span> Rehan Elegance. All Rights Reserved.</span>
+    <div class="legal-links">
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms &amp; Conditions</a>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="float-btns">
+  <button class="fab fab-top" id="fab-top" aria-label="Scroll to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+  <a href="https://wa.me/923133058105?text=Assalam-o-Alaikum!%20I'd%20like%20to%20place%20an%20order%20at%20Rehan%20Elegance." target="_blank" rel="noopener" class="fab fab-wa" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h0a7.95 7.95 0 0 0 7.94-7.94 7.87 7.87 0 0 0-2.4-5.64zm-5.55 12.2a6.6 6.6 0 0 1-3.36-.92l-.24-.14-2.5.65.67-2.43-.16-.25a6.6 6.6 0 1 1 5.6 3.09z"/></svg>
+  </a>
+</div>
+
+<script>
+/* ============================================================
+   DATA
+   ============================================================ */
+const CATEGORY_ICONS = {
+  "Bridal": '<path d="M12 2c-1.5 2-2 3.5-2 5 0 1 .5 2 2 2s2-1 2-2c0-1.5-.5-3-2-5z"/><path d="M7 9l-2.5 3L6 21h12l1.5-9L17 9"/><path d="M9 9c0 2.5 1.3 4 3 4s3-1.5 3-4"/>',
+  "Mehndi": '<path d="M12 3c2 3 5 5 5 9a5 5 0 0 1-10 0c0-4 3-6 5-9z"/><path d="M12 12v9"/><path d="M9 21h6"/>',
+  "Barat": '<path d="M12 3l2.2 4.6 5 .7-3.6 3.6.9 5-4.5-2.4-4.5 2.4.9-5-3.6-3.6 5-.7z"/>',
+  "Walima": '<path d="M4 20l3-10 5-5 5 5 3 10z"/><path d="M9 20V13a3 3 0 0 1 6 0v7"/>',
+  "Fancy Maxi": '<path d="M12 2v6"/><path d="M8 8l-4 13h16L16 8"/><path d="M8 8c1.5 1 6.5 1 8 0"/>',
+  "Party Wear": '<path d="M12 2l1.6 4.9L19 8l-4 3.5L16 17l-4-2.8L8 17l1-5.5L5 8l5.4-1.1z"/>',
+  "Luxury Lawn": '<path d="M4 19h16"/><path d="M6 19V9l6-5 6 5v10"/><path d="M10 19v-6h4v6"/>',
+  "2 Piece": '<path d="M8 3h8l2 5-3 2v11H9V10L6 8z"/>',
+  "3 Piece": '<path d="M6 3h5l1 3 1-3h5l2 5-3 2-1 10H8L7 10 4 8z"/>'
+};
+const DEFAULT_ICON = CATEGORY_ICONS["Party Wear"];
+
+const PRODUCTS = [
+  {cat:"Bridal", name:"Zarnaab Bridal Lehenga", price:185000, tag:"Best Seller", desc:"Hand-embellished zardozi lehenga with dabka & pearl work, fully custom fitted."},
+  {cat:"Bridal", name:"Noor-e-Sitara Gharara", price:165000, tag:"New", desc:"Heavy gota-finished gharara set with matching dupatta in raw silk."},
+  {cat:"Bridal", name:"Shahi Rukhsati Saree", price:142000, tag:null, desc:"Traditional bridal saree, tilla embroidery, hand-finished pallu."},
+  {cat:"Mehndi", name:"Basanti Mehndi Lehenga", price:78000, tag:"Best Seller", desc:"Vibrant yellow-green lehenga with mirror work, perfect for mehndi night."},
+  {cat:"Mehndi", name:"Phoolon Ka Angarkha", price:64000, tag:null, desc:"Floral thread-embroidered angarkha frock with churidar."},
+  {cat:"Mehndi", name:"Rang Mehndi Sharara", price:69500, tag:"New", desc:"Multi-colour tilla sharara set with dupatta, ideal for mehndi functions."},
+  {cat:"Barat", name:"Imperial Barat Farshi", price:210000, tag:"Best Seller", desc:"Regal farshi gharara with heavy kora-dabka work and long train dupatta."},
+  {cat:"Barat", name:"Zar-Tilla Barat Lehenga", price:198000, tag:null, desc:"Deep maroon lehenga, hand-embroidered with zari and tilla motifs."},
+  {cat:"Barat", name:"Royal Barat Peshwas", price:176000, tag:"New", desc:"Flowy peshwas frock with intricate gota-kinari border detailing."},
+  {cat:"Walima", name:"Sultana Walima Gown", price:225000, tag:"Best Seller", desc:"Structured pastel walima gown, fully hand-embellished with crystals."},
+  {cat:"Walima", name:"Mehtaab Walima Lehenga", price:205000, tag:null, desc:"Ivory & gold walima lehenga, dabka and sequins on raw silk."},
+  {cat:"Walima", name:"Nazakat Walima Saree", price:158000, tag:"New", desc:"Elegant walima saree with sheer embroidered pallu and blouse."},
+  {cat:"Fancy Maxi", name:"Gulnaar Fancy Maxi", price:32000, tag:"New", desc:"Chiffon maxi with embroidered bodice and flared hemline."},
+  {cat:"Fancy Maxi", name:"Shab-e-Chiragh Maxi", price:35500, tag:null, desc:"Sequined evening maxi with fitted waist and cape sleeves."},
+  {cat:"Fancy Maxi", name:"Anaari Embellished Maxi", price:29500, tag:"Best Seller", desc:"Soft net maxi dress, hand embroidered floral panels."},
+  {cat:"Party Wear", name:"Meherbaan Party Frock", price:24500, tag:null, desc:"Organza party frock with delicate pearl and sequin detailing."},
+  {cat:"Party Wear", name:"Shab-Rang Party Saree", price:27500, tag:"New", desc:"Georgette party saree with shimmer border and stitched blouse."},
+  {cat:"Party Wear", name:"Chandni Party Sharara", price:31500, tag:"Best Seller", desc:"Statement sharara set for evenings, finished with sequin kaam."},
+  {cat:"Luxury Lawn", name:"Bahaar Luxury Lawn 3PC", price:8900, tag:"New", desc:"Premium printed lawn with embroidered neckline, unstitched 3-piece."},
+  {cat:"Luxury Lawn", name:"Subh-e-Noor Lawn Suit", price:7600, tag:"Best Seller", desc:"Digital printed lawn suit with chiffon dupatta."},
+  {cat:"Luxury Lawn", name:"Gulzaar Embroidered Lawn", price:9400, tag:null, desc:"Fully embroidered front, back & sleeves lawn 3-piece."},
+  {cat:"2 Piece", name:"Simplicity 2PC Suit", price:6200, tag:null, desc:"Minimal embroidered shirt with matching trouser, everyday elegance."},
+  {cat:"2 Piece", name:"Noorani 2PC Ensemble", price:6800, tag:"New", desc:"Karandi fabric shirt & straight pants, subtle embroidery."},
+  {cat:"2 Piece", name:"Zeenat 2PC Casual Wear", price:5900, tag:"Best Seller", desc:"Lightweight lawn 2-piece for everyday wear, breathable comfort."},
+  {cat:"3 Piece", name:"Rehan Signature 3PC", price:9900, tag:"Best Seller", desc:"Shirt, trouser & dupatta set with embroidered daaman."},
+  {cat:"3 Piece", name:"Khaas Winter 3PC", price:11500, tag:"New", desc:"Khaddar 3-piece with warm shawl and detailed embroidery."},
+  {cat:"3 Piece", name:"Aabroo Formal 3PC", price:12800, tag:null, desc:"Formal event 3-piece with net dupatta and heavy embroidery."}
+];
+
+const CATEGORIES = ["all","Bridal","Mehndi","Barat","Walima","Fancy Maxi","Party Wear","Luxury Lawn","2 Piece","3 Piece"];
+
+const REVIEWS = [
+  {name:"Ayesha Khan", loc:"Hyderabad", text:"My bridal lehenga from Rehan Elegance exceeded every expectation — the zardozi work was flawless and the fitting was perfect on the first try.", init:"AK"},
+  {name:"Sana Rehman", loc:"Karachi", text:"Ordered our entire barat outfits over WhatsApp and they still nailed every measurement. Truly premium quality stitching.", init:"SR"},
+  {name:"Mehak Fatima", loc:"Hyderabad", text:"The mehndi outfit was so vibrant and comfortable to dance in all night. Compliments never stopped coming!", init:"MF"},
+  {name:"Zoya Baig", loc:"Sukkur", text:"Their luxury lawn collection is worth every rupee — beautiful prints and the embroidery holds up wash after wash.", init:"ZB"},
+  {name:"Hira Aslam", loc:"Hyderabad", text:"Walima gown was stitched to perfection within the timeline they promised. Rehan Elegance is now my only go-to brand.", init:"HA"}
+];
+
+const FAQS = [
+  {q:"Do you offer custom tailoring for bridal outfits?", a:"Yes — every bridal, barat and walima piece can be fully customised to your measurements, fabric preference and embroidery style. Visit our Latifabad store or share your details on WhatsApp."},
+  {q:"Can I order through WhatsApp without visiting the store?", a:"Absolutely. Send us your city, preferred collection and measurements on WhatsApp at +92 313 3058105 and we'll guide you through fabric, pricing and delivery."},
+  {q:"How long does custom stitching usually take?", a:"Ready designs are typically stitched within 5–7 days, while heavily embellished bridal pieces may take 2–4 weeks depending on the detailing required."},
+  {q:"Do you deliver outside Hyderabad?", a:"Yes, we deliver across Pakistan via trusted courier services. Delivery charges and timelines are confirmed at the time of order on WhatsApp."},
+  {q:"What is your exchange or alteration policy?", a:"We offer complimentary minor alterations within 7 days of delivery for fitting adjustments. Please reach out to us directly to arrange this."}
+];
+
+/* ============================================================
+   PRELOADER + INIT
+   ============================================================ */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('preloader').classList.add('hide'), 500);
+});
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* MARQUEE CONTENT */
+const marqueeItems = ["Bridal Couture","Mehndi Collection","Barat Elegance","Walima Grace","Fancy Maxi","Party Wear","Luxury Lawn","2 Piece Suits","3 Piece Suits"];
+const marqueeTrack = document.getElementById('marquee-track');
+for(let r=0;r<2;r++){
+  marqueeItems.forEach(t=>{
+    const span = document.createElement('span');
+    span.textContent = t;
+    marqueeTrack.appendChild(span);
+  });
+}
+
+/* ============================================================
+   HEADER SCROLL + ACTIVE LINK + PROGRESS BAR + BACK TO TOP
+   ============================================================ */
+const header = document.getElementById('site-header');
+const progressBar = document.getElementById('scroll-progress');
+const fabTop = document.getElementById('fab-top');
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('#main-nav a.nav-link');
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  header.classList.toggle('scrolled', y > 60);
+  fabTop.classList.toggle('show', y > 500);
+
+  const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+  progressBar.style.width = (docHeight>0 ? (y/docHeight)*100 : 0) + '%';
+
+  let current = '';
+  sections.forEach(sec => {
+    if (y >= sec.offsetTop - 140) current = sec.id;
+  });
+  navLinks.forEach(link => {
+    link.classList.toggle('active', link.getAttribute('href') === '#'+current);
+  });
+}, {passive:true});
+
+fabTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+/* MOBILE MENU */
+const hamburger = document.getElementById('hamburger');
+const mobileMenu = document.getElementById('mobile-menu');
+const menuOverlay = document.getElementById('menu-overlay');
+function closeMenu(){
+  hamburger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+  menuOverlay.classList.remove('open');
+}
+hamburger.addEventListener('click', () => {
+  hamburger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+  menuOverlay.classList.toggle('open');
+});
+menuOverlay.addEventListener('click', closeMenu);
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+
+/* ============================================================
+   SCROLL REVEAL (fade-up / left / right) + COUNTERS
+   ============================================================ */
+document.querySelectorAll('.stat-item, .about-visual, .about-text, .contact-info-card, .contact-form-card').forEach(el=>{
+  if(!el.classList.contains('reveal')) el.classList.add('reveal');
+});
+
+const counted = new WeakSet();
+function animateCounter(el){
+  if(counted.has(el)) return;
+  counted.add(el);
+  const target = parseInt(el.dataset.count, 10);
+  const dur = 1600; const start = performance.now();
+  function step(now){
+    const p = Math.min((now-start)/dur, 1);
+    const eased = 1 - Math.pow(1-p, 3);
+    el.textContent = Math.floor(eased*target).toLocaleString();
+    if(p<1) requestAnimationFrame(step); else el.textContent = target.toLocaleString();
+  }
+  requestAnimationFrame(step);
+}
+
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('in');
+      const counter = entry.target.querySelector('.num[data-count]');
+      if(counter) animateCounter(counter);
+      if(entry.target.matches('.num[data-count]')) animateCounter(entry.target);
+    }
+  });
+},{threshold:0.2});
+document.querySelectorAll('.reveal').forEach(el=>revealObserver.observe(el));
+
+/* ============================================================
+   BUILD FILTER BAR + PRODUCT GRID
+   ============================================================ */
+const filterBar = document.getElementById('filter-bar');
+const productGrid = document.getElementById('product-grid');
+
+CATEGORIES.forEach((cat,i)=>{
+  const btn = document.createElement('button');
+  btn.className = 'filter-btn' + (i===0 ? ' active' : '');
+  btn.textContent = cat === 'all' ? 'All' : cat;
+  btn.dataset.filter = cat;
+  btn.addEventListener('click', ()=> setFilter(cat));
+  filterBar.appendChild(btn);
+});
+
+function iconFor(cat){ return CATEGORY_ICONS[cat] || DEFAULT_ICON; }
+
+function renderProducts(filter){
+  productGrid.innerHTML = '';
+  const list = filter==='all' ? PRODUCTS : PRODUCTS.filter(p=>p.cat===filter);
+  list.forEach((p, idx)=>{
+    const card = document.createElement('div');
+    card.className = 'product-card reveal';
+    card.style.transitionDelay = (idx%6)*0.05 + 's';
+    card.innerHTML = `
+      <div class="product-media">
+        ${p.tag ? `<span class="product-tag-badge">${p.tag}</span>` : ''}
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">${iconFor(p.cat)}</svg>
+      </div>
+      <div class="product-body">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-foot">
+          <div class="product-price"><span class="rs">Rs.</span>${p.price.toLocaleString()}</div>
+          <a class="wa-mini" target="_blank" rel="noopener" href="https://wa.me/923133058105?text=${encodeURIComponent('Assalam-o-Alaikum! I would like to order: '+p.name+' (Rs. '+p.price.toLocaleString()+')')}">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.9L4 20l4.2-1.1a7.9 7.9 0 0 0 3.85 1h0a7.95 7.95 0 0 0 7.94-7.94 7.87 7.87 0 0 0-2.4-5.64z"/></svg>
+            Order
+          </a>
+        </div>
+      </div>`;
+    productGrid.appendChild(card);
+    revealObserver.observe(card);
+  });
+}
+function setFilter(cat){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.toggle('active', b.dataset.filter===cat));
+  renderProducts(cat);
+}
+renderProducts('all');
+
+/* nav links with data-filter jump to collections and set filter */
+document.querySelectorAll('a[data-filter]').forEach(a=>{
+  a.addEventListener('click', (e)=>{
+    const f = a.dataset.filter;
+    setTimeout(()=> setFilter(f), 350);
+  });
+});
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+const galleryGrid = document.getElementById('gallery-grid');
+const galleryCats = ["Bridal","Mehndi","Barat","Walima","Fancy Maxi","Party Wear","Luxury Lawn","2 Piece","3 Piece","Bridal","Party Wear","Mehndi"];
+galleryCats.forEach(cat=>{
+  const item = document.createElement('div');
+  item.className = 'g-item';
+  item.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">${iconFor(cat)}</svg>`;
+  item.title = cat;
+  galleryGrid.appendChild(item);
+});
+
+/* ============================================================
+   REVIEWS CAROUSEL
+   ============================================================ */
+const reviewsTrack = document.getElementById('reviews-track');
+const reviewDotsWrap = document.getElementById('review-dots');
+REVIEWS.forEach((r,i)=>{
+  const card = document.createElement('div');
+  card.className = 'review-card';
+  card.innerHTML = `
+    <div class="review-stars">★★★★★</div>
+    <p class="review-text">"${r.text}"</p>
+    <div class="review-person">
+      <div class="review-avatar">${r.init}</div>
+      <div><div class="review-name">${r.name}</div><div class="review-loc">${r.loc}</div></div>
+    </div>`;
+  reviewsTrack.appendChild(card);
+  const dot = document.createElement('button');
+  if(i===0) dot.classList.add('active');
+  dot.addEventListener('click', ()=>{
+    const cardWidth = reviewsTrack.children[i].offsetLeft;
+    reviewsTrack.scrollTo({left:cardWidth, behavior:'smooth'});
+  });
+  reviewDotsWrap.appendChild(dot);
+});
+reviewsTrack.addEventListener('scroll', ()=>{
+  const idx = Math.round(reviewsTrack.scrollLeft / (reviewsTrack.children[0].offsetWidth+26));
+  [...reviewDotsWrap.children].forEach((d,i)=>d.classList.toggle('active', i===idx));
+});
+
+/* ============================================================
+   FAQ ACCORDION
+   ============================================================ */
+const faqList = document.getElementById('faq-list');
+FAQS.forEach(f=>{
+  const item = document.createElement('div');
+  item.className = 'faq-item';
+  item.innerHTML = `
+    <button class="faq-q"><span>${f.q}</span><span class="plus"></span></button>
+    <div class="faq-a"><p>${f.a}</p></div>`;
+  const btn = item.querySelector('.faq-q');
+  const ans = item.querySelector('.faq-a');
+  btn.addEventListener('click', ()=>{
+    const isOpen = item.classList.contains('open');
+    faqList.querySelectorAll('.faq-item').forEach(fi=>{
+      fi.classList.remove('open');
+      fi.querySelector('.faq-a').style.maxHeight = null;
+    });
+    if(!isOpen){
+      item.classList.add('open');
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+    }
+  });
+  faqList.appendChild(item);
+});
+
+/* ============================================================
+   NEWSLETTER + CONTACT FORM (client-side only, no backend)
+   ============================================================ */
+document.getElementById('newsletter-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const msg = document.getElementById('newsletter-msg');
+  msg.textContent = "Thank you for subscribing! You'll hear from us soon. ✦";
+  this.reset();
+});
+
+document.getElementById('contact-form').addEventListener('submit', function(e){
+  e.preventDefault();
+  const name = document.getElementById('cf-name').value;
+  const phone = document.getElementById('cf-phone').value;
+  const interest = document.getElementById('cf-interest').value;
+  const message = document.getElementById('cf-msg').value;
+  const msg = document.getElementById('form-msg');
+  msg.textContent = `Thank you, ${name}! We've received your enquiry about ${interest} and will contact you at ${phone} shortly.`;
+  this.reset();
+});
+</script>
+</body>
+</html>
